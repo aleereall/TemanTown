@@ -1,0 +1,18 @@
+# Build hasil Rojo
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+*.rbxl.lock
+*.rbxlx.lock
+build/
+
+# Aset animasi & rig mentah (binary besar, jangan masuk git)
+assets/**/*.blend
+assets/**/*.blend1
+assets/**/*.rbxanim
+
+# Editor
+.vscode/
+.idea/
+.DS_Store

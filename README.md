@@ -1,0 +1,62 @@
+# TemanTown
+
+NPC "Teman" untuk game town Roblox: idle, jalan mengelilingi waypoint, dan melambai kalau pemain mendekat. Animasi karakternya dibuat di Blender 3.x, masuk Studio lewat plugin `.rbxanim`, lalu dipanggil dari script di sini.
+
+Project ini berisi **kode + resep angkanya**. File `.blend` dan `.rbxanim` tidak ikut (biner, masuk `.gitignore`) — taruh sendiri di `assets/`.
+
+## Mulai cepat (10 menit, tanpa animasi sendiri)
+
+NPC-nya langsung hidup pakai animasi katalog Roblox, jadi kamu bisa lihat hasilnya dulu sebelum masuk Blender.
+
+1. Buka project di Roblox Studio.
+2. **View → Command Bar**, tempel isi [`tools/studio-setup.luau`](tools/studio-setup.luau), Enter. Ini membuat folder `TemanNPCs` dan `TemanWaypoints` + 6 titik melingkar.
+3. Tab **Avatar** (atau Home) → **Character** → pilih **R15** → klik style. Muncul model `Rig`.
+4. Rename jadi `Teman`, pindahkan ke folder `TemanNPCs`.
+5. Masukkan [`standalone/TemanNPC.server.luau`](standalone/TemanNPC.server.luau) sebagai **Script** di `ServerScriptService`.
+6. **Play**. Teman harusnya idle, jalan dari waypoint ke waypoint, dan melambai kalau kamu dekati dalam 12 stud.
+
+Kalau langkah 6 gagal, lihat [docs/03-setup-dan-troubleshooting.md](docs/03-setup-dan-troubleshooting.md).
+
+## Struktur
+
+```
+default.project.json      konfigurasi Rojo
+src/
+  ReplicatedStorage/TemanTown/Config.luau        semua angka & asset ID
+  ServerScriptService/TemanTownServer.server.luau  titik masuk, cari NPC
+  ServerScriptService/TemanTown/NpcController.luau satu NPC: idle/jalan/lambai
+  ServerScriptService/TemanTown/Patrol.luau        urutan waypoint (gampang diganti)
+standalone/TemanNPC.server.luau   versi satu file, tanpa Rojo
+tools/studio-setup.luau           setup folder & waypoint dari Command Bar
+assets/                            rig, animasi, .rbxanim, daftar asset ID
+docs/                              riset skill, resep keyframe, troubleshooting
+.claude/skills/roblox-blender-animation/   skill end-to-end: story → model → rig → anim → export → runtime
+```
+
+Beda `src/` dan `standalone/`: isinya logika yang sama. `standalone/` untuk yang cuma mau tempel satu script di Studio; `src/` untuk kerja beneran — konfigurasi terpisah, logika kebagi per modul, dan bisa dipakai Rojo.
+
+## Pakai Rojo (kalau kerja di komputer)
+
+```bash
+rojo serve
+```
+
+Lalu di Studio: plugin Rojo → **Connect**. Perubahan file langsung masuk tanpa copy-paste.
+
+Kalau belum ada Rojo: https://rojo.space
+
+## Bikin animasinya
+
+Tiga dokumen:
+
+- [.claude/skills/roblox-blender-animation/SKILL.md](.claude/skills/roblox-blender-animation/SKILL.md) — **skill produksi end to end**: cerita → modeling → rig → animasi → export → runtime, dengan 8 gate, 3 script pemeriksa Blender, dan template. Mulai dari sini.
+- [docs/01-riset-skill-blender-untuk-roblox.md](docs/01-riset-skill-blender-untuk-roblox.md) — riset mentah: peta skill dari nol sampai kerja, setting Blender↔Studio, 20 jebakan umum.
+- [docs/02-resep-animasi-teman.md](docs/02-resep-animasi-teman.md) — angka per frame untuk Idle, Walk, dan Wave.
+
+Setelah ketiga animasi di-publish, isi `Config.Animations` (atau bagian atas `standalone/`) dengan asset ID-nya. Catat di [`assets/asset-ids.md`](assets/asset-ids.md).
+
+Skill-nya ada di `.claude/skills/roblox-blender-animation/`, tempat Claude Code memuatnya otomatis sebagai skill project ini.
+
+## Kalau mau dikembangkan
+
+`Patrol.luau` sengaja dipisah dengan antarmuka cuma `nextPosition()` dan `isEmpty()`. Mau NPC-nya mengikuti pemain, jualan, atau duduk di bangku? Buat modul baru dengan dua method itu, tidak perlu menyentuh `NpcController`.
