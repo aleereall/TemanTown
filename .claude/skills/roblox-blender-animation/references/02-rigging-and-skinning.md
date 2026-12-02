@@ -76,7 +76,16 @@ sudah cukup dan jauh lebih murah.
 
 ## 2.3 Nama Motor6D di rig game
 
-Rig R15 di Studio punya 15 `Motor6D`. Namanya tidak sama dengan nama part — kalau
+**Catatan sendi baru (AJU):** rig R15 yang dibuat lewat alur body avatar dengan
+`Constraint Type = Joint Upgrade` memakai `AnimationConstraint`, bukan `Motor6D`.
+Kelas `AnimationConstraint` ada di referensi resmi dan punya properti `Transform`,
+jadi polanya sama dengan `Motor6D.Transform`. Yang **belum terverifikasi** di sini:
+halaman migrasi resminya tidak bisa dibuka (404), jadi cek langsung di Studio. Kalau
+rig-mu punya `AnimationConstraint`, cari itu dulu dan `Motor6D` sebagai cadangan.
+Sumber klaim ini skill komunitas `muse-skills/video-animasi/roblox-animation`, lihat
+`09-riset-status.md` bagian 2b.
+
+Rig R15 di Studio punya 15 `Motor6D` (atau `AnimationConstraint` pada rig AJU). Namanya tidak sama dengan nama part — kalau
 kamu menulis tooling yang membaca joint, ini daftarnya:
 
 | Joint | Part0 → Part1 |

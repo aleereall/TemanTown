@@ -11,7 +11,9 @@ dipanggil dengan cara salah tetap terlihat rusak.
 | `CurveAnimation` | track per sumbu (X/Y/Z), Euler atau quaternion | kalau membuka Curve Editor |
 
 Keduanya cuma data. Yang memutar adalah `Animator`. Di dalam `Humanoid`,
-`Animator` menulis `Motor6D.Transform` setiap frame untuk 15 joint itu.
+`Animator` menulis `Transform` setiap frame untuk 15 joint itu: `Motor6D.Transform`
+di rig standar, dan `AnimationConstraint.Transform` di rig hasil Joint Upgrade (lihat
+`02-rigging-and-skinning.md` §2.3).
 
 Konsekuensi yang penting dipahami:
 

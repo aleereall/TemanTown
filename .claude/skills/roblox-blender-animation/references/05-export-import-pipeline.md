@@ -112,6 +112,15 @@ oleh Roblox dan satu-satunya yang bekerja untuk karakter skinned.
 | Armature → Bake Animation | ON (ada keyframe) | tanpa ini, animasi tidak ikut |
 | Animation → Sampling Rate | 1 | jangan disubsample |
 
+Catatan dari dua sumber yang tidak sama:
+
+- **Forward tetap `Z Forward`** sesuai halaman resmi `art/blender`. Skill komunitas
+  `muse-skills` menulis `-Y Forward`; itu bertentangan dengan dokumen resmi, jangan
+  diikuti tanpa uji di Studio.
+- Tip komunitas yang belum saya uji: tambahkan satu keyframe ekstra di frame akhir
+  supaya editor tidak memotong pose terakhir, dan pakai `Simplify = 0.0`, `NLA Strips`
+  dan `All Actions` OFF. Kalau pose terakhir hilang di Studio, coba tip pertama dulu.
+
 Nama file: `teman_walk_01.fbx`.
 
 **Di Studio:**

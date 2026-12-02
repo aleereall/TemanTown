@@ -195,8 +195,17 @@ bikin konvensi baru:
 - Ekspor animasi avatar dari Maya (checklist hierarchy yang sama berlaku untuk FBX) —
   https://create.roblox.com/docs/art/characters/export-avatar-animations-from-maya
 - `AnimationPriority` — https://create.roblox.com/docs/reference/engine/enums/AnimationPriority
-- `AnimationTrack`, `Animator`, `KeyframeSequence`, `Motor6D` — di bawah
+- `AnimationTrack`, `Animator`, `KeyframeSequence`, `Motor6D`, `AnimationConstraint` — di bawah
   https://create.roblox.com/docs/reference/engine/classes/
+- Dynamic head FACS & validasi — https://create.roblox.com/docs/avatar/dynamic-heads/specifications
+- Character bodies (ikhtisar komponen, termasuk rigging armature) —
+  https://create.roblox.com/docs/avatar/character-bodies
+
+**Komunitas (cek dulu sebelum dipakai)**
+- `aleereall/muse-skills` → `video-animasi/roblox-animation` — skill Shorts R6 gaya
+  Blender. Dipakai di sini hanya untuk klaim yang sudah diverifikasi di
+  `references/09-riset-status.md` §2b.
+
 
 **Tool**
 - Den_S, Blender rig exporter/animation importer —

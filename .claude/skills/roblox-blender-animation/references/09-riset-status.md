@@ -45,6 +45,23 @@ komunitas:
 | Plugin resmi `Roblox/roblox-blender-plugin` untuk **upload mesh** lewat Open Cloud, butuh Blender 3.2+, **bukan untuk animasi** | README repo |
 | Plugin resmi memakai konsep package + `PackageLink.AutoUpdate` | sama |
 
+## 2b. Dari skill komunitas — status verifikasi
+
+Sumber: `aleereall/muse-skills`, folder `video-animasi/roblox-animation`. Skill itu
+fokus pada video Shorts R6 gaya Blender, bukan animasi NPC R15 di game, jadi cakupannya
+hanya beririsan. Ini status tiap klaim yang menyentuh skill ini:
+
+| Klaim | Status | Catatan |
+|---|---|---|
+| R15 rig AJU pakai `AnimationConstraint`, `Transform` sama seperti dulu | Sebagian | Kelas dan properti `Transform` ada di referensi resmi. Halaman `joint-upgrade` 404, belum dikonfirmasi penuh |
+| Fase 3 migrasi paksa Joint Upgrade ditargetkan akhir 2026 | Belum | Tidak ditemukan di sumber yang saya buka |
+| Forward FBX `-Y Forward` | **Bertentangan** | Resmi: `Z Forward`. Skill ini mengikuti resmi |
+| Tambah keyframe ekstra di akhir agar pose terakhir tidak terpotong | Belum | Tip komunitas, belum diuji |
+| Daftar 17 FACS pose dynamic head | **Berbeda** | Yang resmi: `LeftEyeClosed`, `JawDrop`, `Pucker`, `ChinRaiser`, dst. Versi komunitas memakai nama lain (`EyesLookLeft`, `LipStretcher`) |
+| Classic face (Man Face, Epic Face) dihapus 24 Maret 2026 | Belum | Tidak saya cek |
+| Plugin Studio (Moon Animator 2 $29,99, Apex Animator gratis) dan harganya | Belum | Tidak saya cek |
+| Tool AI Roblox (Prompt to Animation, Motion Rebuilder, Animation Capture, Studio MCP) | Belum | Tidak saya cek. Pakai hanya kalau sudah dicek di halaman resmi |
+
 ## 3. Inferensi skill ini (bukan kutipan)
 
 Bagian ini **tidak** ada di dokumentasi mana pun. Ini penilaian, dan wajar kalau
