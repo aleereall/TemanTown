@@ -31,6 +31,7 @@ tools/studio-setup.luau           setup folder & waypoint dari Command Bar
 assets/                            rig, animasi, .rbxanim, daftar asset ID
 docs/                              riset skill, resep keyframe, troubleshooting
 .claude/skills/roblox-blender-animation/   skill end-to-end: story → model → rig → anim → export → runtime
+.claude/skills/roblox-blender-video/       skill end-to-end: konsep → shot → render → MP4 → upload
 ```
 
 Beda `src/` dan `standalone/`: isinya logika yang sama. `standalone/` untuk yang cuma mau tempel satu script di Studio; `src/` untuk kerja beneran — konfigurasi terpisah, logika kebagi per modul, dan bisa dipakai Rojo.
@@ -56,6 +57,16 @@ Tiga dokumen:
 Setelah ketiga animasi di-publish, isi `Config.Animations` (atau bagian atas `standalone/`) dengan asset ID-nya. Catat di [`assets/asset-ids.md`](assets/asset-ids.md).
 
 Skill-nya ada di `.claude/skills/roblox-blender-animation/`, tempat Claude Code memuatnya otomatis sebagai skill project ini.
+
+## Bikin video animasinya (render ke MP4)
+
+Kalau yang dimau bukan animasi yang dipanggil game, tapi **video** — cinematic, Shorts, atau film pendek animasi — pakai skill yang satu lagi:
+
+- [.claude/skills/roblox-blender-video/SKILL.md](.claude/skills/roblox-blender-video/SKILL.md) — 8 gate: konsep & hook → storyboard → aset + tekstur → staging → kamera → animasi & lip sync → lighting & render EEVEE/Cycles → render per shot → rakit & upload. Ada 3 script pemeriksa/produksi Blender dan 3 template (brief, shot list, render sheet).
+
+Beda mendasarnya: di skill animasi, root motion dilarang dan constraint harus di-bake karena datanya masuk Studio. Di skill video, semuanya boleh — yang keluar cuma piksel.
+
+Satu catatan praktis: EEVEE butuh GPU, jadi render tidak bisa dikerjakan di HP. Jalur yang tersedia: komputer sendiri, cloud desktop, render farm (SheepIt gratis), atau jalur tanpa Blender sama sekali — animasi di Studio dengan Moon Animator lalu rekam layar.
 
 ## Kalau mau dikembangkan
 

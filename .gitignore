@@ -12,6 +12,12 @@ assets/**/*.blend
 assets/**/*.blend1
 assets/**/*.rbxanim
 
+# Video: frame render & hasil ekspor
+assets/**/render/
+assets/**/out/
+assets/**/*.mp4
+assets/**/*.mov
+
 # Editor
 .vscode/
 .idea/
