@@ -57,10 +57,23 @@ hanya beririsan. Ini status tiap klaim yang menyentuh skill ini:
 | Fase 3 migrasi paksa Joint Upgrade ditargetkan akhir 2026 | Belum | Tidak ditemukan di sumber yang saya buka |
 | Forward FBX `-Y Forward` | **Bertentangan** | Resmi: `Z Forward`. Skill ini mengikuti resmi |
 | Tambah keyframe ekstra di akhir agar pose terakhir tidak terpotong | Belum | Tip komunitas, belum diuji |
-| Daftar 17 FACS pose dynamic head | **Berbeda** | Yang resmi: `LeftEyeClosed`, `JawDrop`, `Pucker`, `ChinRaiser`, dst. Versi komunitas memakai nama lain (`EyesLookLeft`, `LipStretcher`) |
+| Daftar 17 FACS pose dynamic head | **Sekarang terverifikasi** (resmi) | Nama resmi: `LeftEyeClosed`, `RightEyeClosed`, `EyesLookDown`, `JawDrop`, `Pucker`, `LeftLipCornerPuller`, `ChinRaiser`, `ChinRaiserUpperLip`, `Left/RightCheekRaiser`, `Left/RightInnerBrowRaiser`, `Left/RightLipCornerDown`, `Left/RightLowerLipDepressor` — `avatar/dynamic-heads/specifications`. Versi komunitas memakai nama lain (`EyesLookLeft`, `LipStretcher`) |
 | Classic face (Man Face, Epic Face) dihapus 24 Maret 2026 | Belum | Tidak saya cek |
-| Plugin Studio (Moon Animator 2 $29,99, Apex Animator gratis) dan harganya | Belum | Tidak saya cek |
-| Tool AI Roblox (Prompt to Animation, Motion Rebuilder, Animation Capture, Studio MCP) | Belum | Tidak saya cek. Pakai hanya kalau sudah dicek di halaman resmi |
+| Plugin Studio (Moon Animator 2 $29,99, Apex Animator gratis) dan harganya | Sebagian | Moon Animator 2 memang ada di Creator Store (asset `4725618216`), plus "Classic" `11878314863`. **Harga tidak** terverifikasi — deskripsi versi gratis pihak ketiga menyebut 1.2k Robux. Apex Animator belum dicek |
+| Tool AI Roblox (Prompt to Animation, Motion Rebuilder, Animation Capture, Studio MCP) | Sebagian | `Animation Capture` sekarang terverifikasi dari dokumentasi resmi (lihat §2c). Yang lain belum dicek |
+
+## 2c. Pembaruan riset (dicek ulang saat skill `roblox-blender-video` dibuat)
+
+| Klaim | Status | Sumber |
+|---|---|---|
+| `Animation Capture` – Face: rekam wajah lewat webcam, maksimal 60 detik, butuh rig dengan dynamic head, beta `Face Capture` | **Terverifikasi** | `animation/capture` |
+| `Animation Capture` – Body: unggah video `.mp4`/`.mov`, satu orang, satu shot stabil, kurang dari 15 detik, R15, beta `Live Animation Creator` | **Terverifikasi** | sama |
+| Dynamic head wajib 17 pose FACS; butuh 3 landmark cage (mata kiri, mata kanan, mulut) | **Terverifikasi** | `avatar/dynamic-heads/specifications` |
+| Blender 5.0 keluar 18 November 2025; minimum GPU naik; dukungan Intel Mac dihapus | **Terverifikasi** | `developer.blender.org/docs/release_notes/5.0/` |
+| Manual Blender yang beredar saat pembaruan ini: 5.3 | **Terverifikasi** | `docs.blender.org/manual/en/latest/` |
+| RBXMonkey juga tersedia lewat Blender Extensions (bukan hanya rilis GitHub) | **Terverifikasi** | README `Cautioned/Blender-Animations-Plugin` |
+| RBXMonkey punya `Camera Controls` (kamera menempel ke part, mis. kepala) | **Terverifikasi** | sama |
+| SheepIt (render farm gratis) menyatakan mendukung Cycles, EEVEE, Workbench; berhenti mendukung GPU AMD sejak Januari 2023 | **Terverifikasi** (klaim situs) | `sheepit-renderfarm.com` + FAQ |
 
 ## 3. Inferensi skill ini (bukan kutipan)
 
@@ -86,8 +99,9 @@ berbeda dengan pengalamanmu:
 
 Kalau kamu menemukan satu hal yang tidak jalan, kemungkinan besar di sini:
 
-1. **Den_S di Blender 4.x.** Thread-nya menyebut 2.80–2.93+. Kompatibilitas 4.x
-   tidak pernah diklaim. Kalau error, pindah jalur B — jangan mengoprek addon.
+1. **Den_S di Blender 4.x dan 5.x.** Thread-nya menyebut 2.80–2.93+. Kompatibilitas
+   4.x tidak pernah diklaim, apalagi 5.x (5.0 keluar 18 November 2025). Kalau
+   error, pindah jalur B — jangan mengoprek addon.
 2. **Prioritas `Core`.** Nilai enum 1000, tapi halaman Animation Editor
    mencantumkannya sebagai yang terendah. Skill ini menyelesaikannya dengan
    "jangan pakai `Core` sama sekali", bukan dengan memilih salah satu sumber.

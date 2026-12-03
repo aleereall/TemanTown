@@ -8,6 +8,8 @@ description: >
   Blender untuk Roblox, rbxanim, RBXMonkey, rig R15/R6, walk/idle/run cycle, emote,
   cutscene, animation priority, KeyframeSequence, atau NPC yang bergerak.
   Use for any end-to-end Roblox character animation work built in Blender.
+  Kalau hasil akhirnya VIDEO yang dirender (MP4, cinematic, Shorts, TikTok),
+  pakai skill `roblox-blender-video` — bukan skill ini.
 ---
 
 # Animasi Roblox di Blender — skill produksi
@@ -42,6 +44,25 @@ Kalau ada gejala aneh di gate mana pun: `08-troubleshooting.md`.
 Berkas pendukungnya: `templates/animation-brief.md` (formulir brief, ada contoh
 terisi untuk Teman), `templates/shot-list.md` (tabel shot cutscene),
 `templates/anim-playback.luau` (modul playback untuk NPC).
+
+## Skill bersaudara: kapan pindah ke `roblox-blender-video`
+
+Skill ini berhenti di **aset animasi** yang dipanggil `AnimationTrack`. Kalau
+hasil akhirnya **file video** yang ditonton orang, aturan mainnya berubah dan
+kamu harus memakai `.claude/skills/roblox-blender-video/`:
+
+| | skill ini (game) | `roblox-blender-video` (video) |
+|---|---|---|
+| Root motion | dilarang | boleh |
+| Constraint/IK/shape key | harus di-bake | tidak perlu |
+| Kamera & lighting | ditentukan game | ditentukan kamu |
+| Output | asset ID | PNG → MP4 |
+| Ekspresi wajah | hampir tak terlihat | bagian dari cerita |
+
+Yang **tetap berlaku** dari skill ini walaupun kamu bikin video: setting unit &
+skala (§1 aturan 1, 6), nama bone = nama part, dan cara mengambil rig dari Studio
+(`05-export-import-pipeline.md` §5.2–5.4). Jangan menduplikasi angka-angka itu di
+pekerjaan video — rujuk ke sini.
 
 ## Tiga jalur transport — pilih satu di awal, jangan campur
 
@@ -159,6 +180,9 @@ bikin konvensi baru:
 
 - Script di `scripts/` ditulis untuk dijalankan **di dalam Blender**, bukan di sini.
   Kalau belum dijalankan, jangan bilang sudah terverifikasi.
+- Versi Blender bergerak cepat: 5.0 keluar 18 November 2025, dan 5.2 LTS/5.3 sudah
+  beredar. Addon Den_S tidak pernah menyebut 4.x, apalagi 5.x — untuk Blender 4/5
+  pakai RBXMonkey, dan cocokkan versi plugin Studio dengan versi addonnya.
 - Status tool berubah cepat. Varian Den_S untuk Blender 4.x dan RBXMonkey terus
   bergerak — cek halaman rilisnya sebelum menyalahkan rig sendiri.
 - Angka derajat di `docs/02` adalah titik awal yang wajar, bukan hasil render.
