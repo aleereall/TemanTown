@@ -18,6 +18,10 @@ assets/**/out/
 assets/**/*.mp4
 assets/**/*.mov
 
+# Project Remotion (video/)
+video/node_modules/
+video/out/
+
 # Editor
 .vscode/
 .idea/

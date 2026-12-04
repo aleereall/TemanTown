@@ -32,6 +32,7 @@ assets/                            rig, animasi, .rbxanim, daftar asset ID
 docs/                              riset skill, resep keyframe, troubleshooting
 .claude/skills/roblox-blender-animation/   skill end-to-end: story → model → rig → anim → export → runtime
 .claude/skills/roblox-blender-video/       skill end-to-end: konsep → shot → render → MP4 → upload
+video/                             project Remotion: video Teman_Dilambai 9:16 (tanpa Blender/GPU)
 ```
 
 Beda `src/` dan `standalone/`: isinya logika yang sama. `standalone/` untuk yang cuma mau tempel satu script di Studio; `src/` untuk kerja beneran — konfigurasi terpisah, logika kebagi per modul, dan bisa dipakai Rojo.
@@ -67,6 +68,8 @@ Kalau yang dimau bukan animasi yang dipanggil game, tapi **video** — cinematic
 Beda mendasarnya: di skill animasi, root motion dilarang dan constraint harus di-bake karena datanya masuk Studio. Di skill video, semuanya boleh — yang keluar cuma piksel.
 
 Satu catatan praktis: EEVEE butuh GPU, jadi render tidak bisa dikerjakan di HP. Jalur yang tersedia: komputer sendiri, cloud desktop, render farm (SheepIt gratis), atau jalur tanpa Blender sama sekali — animasi di Studio dengan Moon Animator lalu rekam layar.
+
+Versi yang benar-benar tanpa GPU sudah ada di folder [`video/`](video/): project **Remotion** untuk video Teman_Dilambai (9:16, 10 detik, 30 fps). Isinya balok primitif, bukan .blend; angka lensa, timing, dan paletnya diambil dari skill yang sama, dan render-nya jalan di Chrome headless. Untuk hasil bergaya game (avatar Roblox asli), pakai skill Blender-nya.
 
 ## Kalau mau dikembangkan
 
