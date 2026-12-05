@@ -32,6 +32,7 @@ assets/                            rig, animasi, .rbxanim, daftar asset ID
 docs/                              riset skill, resep keyframe, troubleshooting
 .claude/skills/roblox-blender-animation/   skill end-to-end: story → model → rig → anim → export → runtime
 .claude/skills/roblox-blender-video/       skill end-to-end: konsep → shot → render → MP4 → upload
+.claude/skills/short-video-content/        skill lintas platform: ide → hook → produksi → unggah → ukur retensi
 video/                             project Remotion: video Teman_Dilambai 9:16 (tanpa Blender/GPU)
 ```
 
@@ -70,6 +71,12 @@ Beda mendasarnya: di skill animasi, root motion dilarang dan constraint harus di
 Satu catatan praktis: EEVEE butuh GPU, jadi render tidak bisa dikerjakan di HP. Jalur yang tersedia: komputer sendiri, cloud desktop, render farm (SheepIt gratis), atau jalur tanpa Blender sama sekali — animasi di Studio dengan Moon Animator lalu rekam layar.
 
 Versi yang benar-benar tanpa GPU sudah ada di folder [`video/`](video/): project **Remotion** untuk video Teman_Dilambai (9:16, 10 detik, 30 fps). Isinya balok primitif, bukan .blend; angka lensa, timing, dan paletnya diambil dari skill yang sama, dan render-nya jalan di Chrome headless. Untuk hasil bergaya game (avatar Roblox asli), pakai skill Blender-nya.
+
+## Konten video pendek (keputusan konten, bukan teknik render)
+
+- [.claude/skills/short-video-content/SKILL.md](.claude/skills/short-video-content/SKILL.md) — 7 gate: ide & audiens → hook → struktur → jalur produksi (video AI, Blender, Remotion, screen capture) → edit & audio → spesifikasi & unggah → ukur dan ulangi. Spesifikasi YouTube di dalamnya diverifikasi dari halaman bantuan resmi.
+
+Catatan jujur: riset post X yang ramai **tidak bisa dikerjakan** karena pencarian X wajib login dan mirror-nya (Nitter, XCancel) sudah ditutup. Tidak ada post X yang dikutip di skill ini. Cara mengisinya ada di `references/00-riset-status.md` dan `templates/x-post-log.md`.
 
 ## Kalau mau dikembangkan
 
